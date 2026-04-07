@@ -1,6 +1,6 @@
 import { useState } from "react";
- 
-function TodoList(){
+
+function TodoList() {
     const [input, setInput] = useState("")
     const [todo, setTodo] = useState([])
 
@@ -13,7 +13,6 @@ function TodoList(){
     const deleteTodo = (index) => {
         setTodo(todo.filter((_, i) => i !== index));
     };
-
     return (
         <>
             <h1>Todo List</h1>
@@ -30,6 +29,7 @@ function TodoList(){
                         {item}{' '}
                         <button onClick={() => deleteTodo(index)}>Hapus</button>
                     </li>
+                
                 ))}
             </ul>
         </>

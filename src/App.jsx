@@ -2,8 +2,12 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
-import './App.css'
+// import './App.css'
 import TodoList from './components/TodoList'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/Registerpage'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import DashboardPage from './pages/DasboardPage'
 
 function CallName(props){
 
@@ -22,28 +26,20 @@ function User({name, phone}){
     </>
   )
 }
-  
+
 function App() {
-  const [count, setCount] = useState(0)
-  const [name, setName] = useState("null")
-const dataUser = {
-  name: "vincensius chandra", 
-  phone: "08123456789"
-}
-  
   return (
     <>
-    <section>
-      <h1>nama : {name}</h1>
-      <input type="text" onChange={(e) => setName(e.target.value)} />
-
-      {/* <button onClick={() => setCount(count + 1)}>Tambah</button>
-      <button onClick={() => setCount(count - 1)}>Kurang</button> */}
-    </section>
-      
+    <Router>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+      </Routes>
+    </Router>
     </>
   )
-  
 }
 
-export default TodoList
+export default App
